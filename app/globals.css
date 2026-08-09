@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --sidebar-background: #f4f4f5;
+  --sidebar-border: #e4e4e7;
+  --bubble-user: #4f46e5;
+  --bubble-user-foreground: #ffffff;
+  --bubble-assistant: rgba(51, 65, 85, 0.6);
+  --bubble-assistant-foreground: #f1f5f9;
+  --bubble-assistant-border: rgba(71, 85, 105, 0.5);
+  --chat-background: #0f172a;
+  --chat-background-end: #1e1b4b;
+  --chat-header-background: rgba(79, 70, 229, 0.2);
+  --chat-header-border: rgba(99, 102, 241, 0.3);
+  --chat-foreground: #e0e7ff;
+  --chat-foreground-muted: #94a3b8;
+  --chat-input-background: rgba(51, 65, 85, 0.5);
+  --chat-input-border: rgba(71, 85, 105, 0.5);
+  --chat-accent: #4f46e5;
+  --chat-accent-hover: #6366f1;
+  --sidebar-panel-background: #171717;
+  --sidebar-panel-border: #262626;
+  --sidebar-panel-foreground: #ffffff;
+  --sidebar-panel-foreground-muted: #a3a3a3;
+  --sidebar-panel-hover: #262626;
+  --sidebar-panel-selected: #2b2b2b;
+  --sidebar-panel-divider: #262626;
+  --sidebar-panel-accent: #2563eb;
+  --sidebar-panel-accent-hover: #1d4ed8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-background: var(--sidebar-background);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-bubble-user: var(--bubble-user);
+  --color-bubble-user-foreground: var(--bubble-user-foreground);
+  --color-bubble-assistant: var(--bubble-assistant);
+  --color-bubble-assistant-foreground: var(--bubble-assistant-foreground);
+  --color-bubble-assistant-border: var(--bubble-assistant-border);
+  --color-chat-background: var(--chat-background);
+  --color-chat-background-end: var(--chat-background-end);
+  --color-chat-header-background: var(--chat-header-background);
+  --color-chat-header-border: var(--chat-header-border);
+  --color-chat-foreground: var(--chat-foreground);
+  --color-chat-foreground-muted: var(--chat-foreground-muted);
+  --color-chat-input-background: var(--chat-input-background);
+  --color-chat-input-border: var(--chat-input-border);
+  --color-chat-accent: var(--chat-accent);
+  --color-chat-accent-hover: var(--chat-accent-hover);
+  --color-sidebar-panel-background: var(--sidebar-panel-background);
+  --color-sidebar-panel-border: var(--sidebar-panel-border);
+  --color-sidebar-panel-foreground: var(--sidebar-panel-foreground);
+  --color-sidebar-panel-foreground-muted: var(--sidebar-panel-foreground-muted);
+  --color-sidebar-panel-hover: var(--sidebar-panel-hover);
+  --color-sidebar-panel-selected: var(--sidebar-panel-selected);
+  --color-sidebar-panel-divider: var(--sidebar-panel-divider);
+  --color-sidebar-panel-accent: var(--sidebar-panel-accent);
+  --color-sidebar-panel-accent-hover: var(--sidebar-panel-accent-hover);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --sidebar-background: #18181b;
+    --sidebar-border: #27272a;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes chat-bubble-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-bubble-animate {
+  animation: chat-bubble-fade-in 0.25s ease-out forwards;
+}
+
+@keyframes chat-typing-pulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.chat-typing-dot {
+  animation: chat-typing-pulse 1.2s ease-in-out infinite;
+}
